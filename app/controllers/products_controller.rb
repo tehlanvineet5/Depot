@@ -3,7 +3,19 @@ class ProductsController < ApplicationController
 
   # GET /products or /products.json
   def index
-    @products = Product.all
+    @products = Product.includes(:category)
+
+    respond_to do |format|
+      format.html
+      format.json do
+        render json: @products.map { |product|
+          {
+            name: product.title,
+            category_name: product.category&.name
+          }
+        }
+      end
+    end
   end
 
   # GET /products/1 or /products/1.json
@@ -69,14 +81,15 @@ class ProductsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def product_params
-      params.expect(product: [
-        :title,
-        :description,
-        :image,
-        :price,
-        :enabled,
-        :discount_price,
-        :permalink
-      ])
+        params.expect(product: [
+          :title,
+          :description,
+          :price,
+          :enabled,
+          :discount_price,
+          :permalink,
+          :category_id,
+          { images: [] }
+        ])
     end
 end
