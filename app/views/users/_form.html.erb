@@ -50,7 +50,31 @@
                             id: :user_password_confirmation,
                             class: "input-field" %>
   </div>
+  <h2>Enter Address Details</h2>
 
+  <%= form.fields_for :address do |address_form| %>
+
+    <div class="my-5">
+      <%= address_form.label :state, "State:" %>
+      <%= address_form.text_field :state, class: "input-field" %>
+    </div>
+
+    <div class="my-5">
+      <%= address_form.label :city, "City:" %>
+      <%= address_form.text_field :city, class: "input-field" %>
+    </div>
+
+    <div class="my-5">
+      <%= address_form.label :country, "Country:" %>
+      <%= address_form.text_field :country, class: "input-field" %>
+    </div>
+
+    <div class="my-5">
+      <%= address_form.label :pincode, "Pincode:" %>
+      <%= address_form.text_field :pincode, class: "input-field" %>
+    </div>
+
+  <% end %>
   <div class="inline">
     <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600
     hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>

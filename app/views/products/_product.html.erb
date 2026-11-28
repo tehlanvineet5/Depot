@@ -7,9 +7,37 @@
     <strong class="block font-medium mb-1">Description:</strong>
     <%= product.description %>
   </div>
-  <div>
-    <strong class="block font-medium mb-1">Image:</strong>
-    <%= link_to product.image.filename, product.image, class: "text-gray-700 underline hover:no-underline" if product.image.attached? %>
+  <div class="my-5">
+    <strong class="block font-medium mb-3">Product Images:</strong>
+
+    <% if product.images.attached? %>
+      <div data-controller="image-slider">
+
+        <% product.images.each do |image| %>
+          <div data-image-slider-target="slide">
+            <%= image_tag image,
+                          class: "w-80 h-80 object-contain" %>
+          </div>
+        <% end %>
+
+        <div class="flex gap-3 mt-4">
+          <button
+            type="button"
+            data-action="click->image-slider#previous"
+            class="px-4 py-2 bg-gray-200 rounded">
+            Previous
+          </button>
+
+          <button
+            type="button"
+            data-action="click->image-slider#next"
+            class="px-4 py-2 bg-gray-200 rounded">
+            Next
+          </button>
+        </div>
+
+      </div>
+    <% end %>
   </div>
   <div>
     <strong class="block font-medium mb-1">Price:</strong>

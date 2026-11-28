@@ -8,6 +8,8 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :orders
   has_many :line_items, through: :orders
+  has_one :address, dependent: :destroy
+  accepts_nested_attributes_for :address
   after_create_commit :send_welcome_email
   before_update :ensure_admin_cannot_be_updated
   before_destroy :prevent_admin_deletion
