@@ -1,0 +1,37 @@
+<div class="w-full">
+  <h1 class="text-xl font-bold mb-6">Orders Report</h1>
+
+  <%= form_with url: admin_reports_path, method: :get do |form| %>
+    <div class="flex gap-4 items-end">
+      <div>
+        <%= form.label :start_date, "From" %>
+        <%= form.date_field :start_date, value: @start_date %>
+      </div>
+
+      <div>
+        <%= form.label :end_date, "To" %>
+        <%= form.date_field :end_date, value: @end_date %>
+      </div>
+
+      <div>
+        <%= form.submit "Filter Orders" %>
+      </div>
+    </div>
+  <% end %>
+
+  <h2 class="font-bold mt-6">
+    Total Orders: <%= @orders.count %>
+  </h2>
+
+  <% if @orders.any? %>
+    <% @orders.each do |order| %>
+      <div class="border-b py-3">
+        <p>Order #<%= order.id %></p>
+        <p>Customer: <%= order.name %></p>
+        <p>Date: <%= order.created_at %></p>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="mt-4">No orders found for the selected date range.</p>
+  <% end %>
+</div>
