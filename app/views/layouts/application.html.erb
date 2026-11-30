@@ -24,6 +24,11 @@
   </head>
 
   <body>
+    <% flash.each do |type, message| %>
+      <div class="p-3 mb-4 rounded bg-red-100 text-red-800">
+        <%= message %>
+      </div>
+    <% end %>
     <header class="bg-green-700">
       <aside data-controller="locale">
         <%= form_with url: store_index_path, class: 'locale' do %>
@@ -68,4 +73,8 @@
       </main>
     </section>
   </body>
+  <footer>
+    Total Hits: <%= @hit_count %>
+    <p>Your IP address is: <%= @user_ip %></p>
+  </footer>
 </html>

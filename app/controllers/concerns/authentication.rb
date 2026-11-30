@@ -23,6 +23,15 @@ module Authentication
 
     def resume_session
       Current.session ||= find_session_by_cookie
+
+      if Current.session
+        if Current.session.updated_at < 5.minutes.ago
+          terminate_session
+          return nil
+        end
+        Current.session.touch
+      end
+      Current.session
     end
 
     def find_session_by_cookie
@@ -35,6 +44,7 @@ module Authentication
     end
 
     def after_authentication_url
+      return admin_reports_url if Current.user&.role == "admin"
       session.delete(:return_to_after_authenticating) || admin_url
     end
 
