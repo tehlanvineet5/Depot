@@ -28,6 +28,14 @@
 #       enabled: "ON"
 en:
 
+  order_mailer:
+    received:
+      subject: "Pragmatic Store Order Confirmation"
+      greeting: "Dear %{name}"
+      thank_you: "Thank you for your order."
+      items: "You ordered the following items:"
+      shipping: "We will send you an email when your order ships."
+
   number:
     currency:
       format:
