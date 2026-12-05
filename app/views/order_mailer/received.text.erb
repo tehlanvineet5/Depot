@@ -1,9 +1,23 @@
-Dear <%= @order.name %>
 
-Thank you for your recent order from The Pragmatic Store.
+<%= t("order_mailer.received.greeting", name: @order.name) %>
 
-You ordered the following items:
+<%= t("order_mailer.received.thank_you") %>
 
-<%= render @order.line_items -%>
+Order Details:
 
-We'll send you a separate e-mail when your order ships.
+Name: <%= @order.name %>
+Email: <%= @order.email %>
+Address: <%= @order.address %>
+Payment: <%= @order.pay_type %>
+
+<%= t("order_mailer.received.items") %>
+
+<% @line_items.each do |item| %>
+Product: <%= item.product.title %>
+Quantity: <%= item.quantity %>
+Price: <%= number_to_currency(item.total_price) %>
+
+<% end %>
+Total: <%= number_to_currency(@total_price) %>
+
+<%= t("order_mailer.received.shipping") %>
