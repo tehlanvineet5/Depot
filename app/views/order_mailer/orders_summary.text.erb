@@ -1,0 +1,20 @@
+Hello <%= @user.name %>,
+
+Here is a summary of all your orders.
+
+<% @orders.each do |order| %>
+    Order ID: <%= order.id %>
+    Order Date: <%= order.created_at %>
+
+    Items:
+
+    <% order.line_items.each do |item| %>
+    Product: <%= item.product.title %>
+    Quantity: <%= item.quantity %>
+    Price: <%= number_to_currency(item.total_price) %>
+    <% end %>
+
+    Order Total: <%= number_to_currency(order.total_price) %>
+<% end %>
+
+Thank you for shopping with us!

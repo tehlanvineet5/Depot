@@ -16,6 +16,7 @@ class User < ApplicationRecord
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   after_destroy :ensure_an_admin_remains
+  validates :locale, inclusion: { in: %w[en hi ] }
 
   class Error < StandardError
   end
