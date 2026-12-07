@@ -24,14 +24,14 @@ module Authentication
     def resume_session
       Current.session ||= find_session_by_cookie
 
-      if Current.session
-        if Current.session.updated_at < 5.minutes.ago
-          terminate_session
-          return nil
-        end
-        Current.session.touch
-      end
-      Current.session
+      # if Current.session
+      #   if Current.session.updated_at < 5.minutes.ago
+      #     terminate_session
+      #     return nil
+      #   end
+      #   Current.session.touch
+      # end
+      # Current.session
     end
 
     def find_session_by_cookie
