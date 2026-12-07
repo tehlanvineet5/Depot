@@ -1,0 +1,23 @@
+<h1>Categories</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Category Name</th>
+      <th>Parent Category</th>
+      <th>Number of Products</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @categories.each do |category| %>
+      <tr>
+        <td><%= category.name %></td>
+
+        <td><%= category.parent&.name || "-" %></td>
+
+        <td><%= category.products_count %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

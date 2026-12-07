@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  namespace :admin do
+    resources :reports, only: [ :index ]
+    resources :categories, only: [ :index ]
+  end
   get "categories/index"
   get "admin" => "admin#index"
   resources :users do
